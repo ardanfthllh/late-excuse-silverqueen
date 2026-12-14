@@ -42,6 +42,9 @@ function checkEntry(line: string): void {
   if (line.includes("  ")) {
     throw new Error("entry must not contain a double space");
   }
+  if (/[\u0000-\u001f\u007f]/.test(line)) {
+    throw new Error("entry must not contain control characters");
+  }
 }
 
 function outputDirectory(): string {
