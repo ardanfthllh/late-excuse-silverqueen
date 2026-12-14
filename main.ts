@@ -45,6 +45,9 @@ function checkEntry(line: string): void {
   if (/[\u0000-\u001f\u007f]/.test(line)) {
     throw new Error("entry must not contain control characters");
   }
+  if (line.split(" ").some((word) => word.length === 0)) {
+    throw new Error("entry words must be separated by single spaces");
+  }
 }
 
 function outputDirectory(): string {
